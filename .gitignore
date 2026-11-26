@@ -1,0 +1,7 @@
+# imagens originais (não usadas pelo site)
+assets/originais/
+
+# sistema
+Thumbs.db
+desktop.ini
+.DS_Store
