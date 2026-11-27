@@ -152,7 +152,13 @@ section{padding:72px 0}
 .bento .sec-head p{color:rgba(255,235,233,.72);font-size:1.05rem}
 .tag--pill{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.06);font:600 .88rem var(--f-b);letter-spacing:0;text-transform:none;color:#fff;margin-bottom:22px}
 .tag--pill::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5l1.600 4.400L18 11l-4.400 1.600L12 17l-1.600-4.400L6 11l4.400-1.600z' fill='white'/%3E%3C/svg%3E") center/16px no-repeat}
-.bento__grid{display:grid;gap:20px}
+.bento__grid{display:grid;gap:20px;perspective:1400px}
+/* entrada 3D: os cards giram no eixo vertical, com profundidade, um depois do outro */
+.bento .card.reveal{opacity:0;transform:rotateY(-120deg) rotateX(10deg) translateZ(-140px) scale(.92);transform-origin:50% 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform 1.2s cubic-bezier(.16,.84,.28,1),opacity .6s ease;will-change:transform}
+.bento .card.reveal:nth-child(2){transition-delay:.18s}
+.bento .card.reveal:nth-child(3){transition-delay:.36s}
+.bento .card.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.bento .card.reveal{opacity:1;transform:none;transition:none}}
 .card{display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(#fff,#f8f4f3);border-radius:32px;padding:28px 24px 32px;color:var(--text);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
 .card h3{margin-bottom:10px;color:#2a0504;font-size:clamp(1.35rem,3.6vw,1.65rem)}
 .card>p{margin-bottom:22px;color:var(--muted)}
