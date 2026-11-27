@@ -38,13 +38,14 @@ p{color:var(--muted)}
 /* nav */
 /* cabeçalho flutuante em pílula */
 .nav{position:sticky;top:0;z-index:50;padding:10px 10px 0}
-.nav__in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;max-width:1320px;margin:0 auto;padding:0 8px 0 20px;background:var(--surface);border-radius:999px;box-shadow:0 1px 2px rgba(18,18,20,.04),0 8px 24px -10px rgba(18,18,20,.14);transition:box-shadow .25s}
-.nav.scrolled .nav__in{box-shadow:0 1px 2px rgba(18,18,20,.06),0 14px 34px -12px rgba(18,18,20,.24)}
+.nav__in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;max-width:1320px;margin:0 auto;padding:0 8px 0 20px;background:transparent;border-radius:999px;box-shadow:none}
+/* como a Konq: transparente no topo, pílula branca translúcida (is-solid) ao rolar */
+.nav.scrolled .nav__in,.nav.open .nav__in{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 10px 32px rgba(42,4,3,.1)}
 .nav__logo{position:relative;display:inline-flex}
 .nav__logo img{height:26px;width:auto;transition:opacity .3s}
 .nav__logo .logo--light{position:absolute;left:0;top:0;opacity:0}
 /* menu sobre blocos coloridos: igual à Konq, pílula na cor da seção e textos em branco */
-.nav__in{transition:background-color .3s,box-shadow .3s}
+.nav__in{transition:background-color .3s,box-shadow .3s,backdrop-filter .3s}
 .nav[data-theme] .nav__in{box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
 .nav[data-theme=red] .nav__in{background:#d91f17}
 .nav[data-theme=wine] .nav__in{background:#2a0403}
@@ -60,7 +61,7 @@ p{color:var(--muted)}
 .nav__right{display:none}
 .nav__sim{text-decoration:none;font:500 .9rem var(--f-b);color:var(--text);padding:8px 6px}
 .nav__sim:hover{color:var(--red)}
-.nav__cta{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font:600 .9rem var(--f-b);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
+.nav__cta{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--surface);border:1px solid transparent;box-shadow:0 2px 8px rgba(42,4,3,.08);font:600 .9rem var(--f-b);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s}
 .nav__cta:hover{border-color:var(--red);transform:translateY(-1px)}
 .arrow{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--red);transition:transform .2s}
 .nav__cta:hover .arrow{transform:translateX(2px)}
